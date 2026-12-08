@@ -26,8 +26,7 @@
   },
   "dependencies": {
     "@william5553/translate-google-api": "^4.0.1",
-    "discord.js": "^14.27.0",
-    "genius-lyrics": "^4.4.7"
+    "discord.js": "^14.27.0"
   },
   "bugs": {
     "url": "https://github.com/wkangg/quinton/issues"
