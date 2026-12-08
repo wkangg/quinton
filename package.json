@@ -25,8 +25,8 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@william5553/translate-google-api": "^4.0.1",
-    "discord.js": "^14.27.0"
+    "@william5553/translate-google-api": "^4.1.0",
+    "discord.js": "^14.28.1"
   },
   "bugs": {
     "url": "https://github.com/wkangg/quinton/issues"
@@ -34,12 +34,12 @@
   "homepage": "https://github.com/wkangg/quinton",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "@types/bun": "^1.4.3",
-    "eslint": "^10.13.0",
-    "eslint-plugin-n": "^18.5.0",
-    "eslint-plugin-unicorn": "^78.0.0",
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "@types/bun": "^1.4.5",
+    "eslint": "^10.16.0",
+    "eslint-plugin-n": "^18.6.0",
+    "eslint-plugin-unicorn": "^80.0.0",
     "typescript": "<7",
-    "typescript-eslint": "^8.72.0"
+    "typescript-eslint": "^8.75.0"
   }
 }

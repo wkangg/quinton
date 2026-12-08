@@ -70,6 +70,5 @@ export const execute: CommandModule['execute'] = async (_client, interaction) =>
                     )
                     .setTimestamp()
                     .setFooter({ text: 'Powered by Google Translate', iconURL: 'https://www.gstatic.com/images/branding/product/1x/translate_96dp.png' })
-            ] })
-        );
+            ] }));
 };

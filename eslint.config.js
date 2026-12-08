@@ -31,6 +31,10 @@ export default [
             'unicorn/prefer-global-this': 'off',
             'unicorn/prefer-await': 'off',
             'unicorn/no-return-array-push': 'off',
+            // Conflicts with @stylistic/no-extra-parens
+            'unicorn/require-spread-parentheses': 'off',
+            // Moves type declarations into callbacks
+            'unicorn/prefer-smaller-scope': 'off',
             'n/file-extension-in-import': ['error', 'always'],
             'n/prefer-global/buffer': ['error', 'always'],
             'n/prefer-global/console': ['error', 'always'],
@@ -81,4 +85,5 @@ export default [
                 }
             ]
         }
-    }];
+    }
+];
