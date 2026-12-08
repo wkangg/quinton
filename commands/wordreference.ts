@@ -138,6 +138,6 @@ export const execute: CommandModule['execute'] = async (_client, interaction) =>
                 value: formatTranslation(translation)
             })))
             .setTimestamp()
-            .setFooter({ text: 'Powered by WordReference', iconURL: 'https://www.wordreference.com/favicon.ico' })
+            .setFooter({ text: 'Powered by WordReference', iconURL: 'https://www.wordreference.com/apple-touch-icon.png' })
     ] });
 };
