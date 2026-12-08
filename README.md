@@ -7,6 +7,7 @@ A Discord bot built with [discord.js](https://discord.js.org) and run with [Bun]
 | Command | Description |
 | --- | --- |
 | `/avatar` | Sends a user's profile picture URL |
+| `/binary` | Encodes and decodes binary |
 | `/invite` | Sends an invite link for the bot |
 | `/isittuesday` | Determines if today is Tuesday |
 | `/lyrics` | Gets lyrics for a song or Spotify track link (via Spicy Lyrics) |
