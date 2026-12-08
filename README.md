@@ -15,6 +15,7 @@ A Discord bot built with [discord.js](https://discord.js.org) and run with [Bun]
 | `/translate` | Translates text to another language using Google Translate |
 | `/urbandictionary` | Searches for a term on Urban Dictionary |
 | `/wordleyesterday` | Sends yesterday's Wordle answer |
+| `/wordreference` | Looks up a word on WordReference |
 | `/year` | Sends the year |
 
 Slash commands are registered globally each time the bot starts.

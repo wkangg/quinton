@@ -5,6 +5,17 @@ import type { BotClient } from '../types.ts';
 const truncate = (text: string, maxLength: number): string => text.length > maxLength ? `${text.slice(0, maxLength - 1)}…` : text;
 
 export default async function interactionCreate(client: BotClient, interaction: Interaction): Promise<unknown> {
+    if (interaction.isAutocomplete()) {
+        const command = client.commands.get(interaction.commandName);
+        if (!command?.autocomplete) return;
+
+        // Suggestions are best-effort, so an error offers none instead of showing the error embed
+        return command.autocomplete(client, interaction).catch((error: unknown) => {
+            client.logger.error(error instanceof Error ? error.stack ?? error.message : String(error));
+            return interaction.responded ? undefined : interaction.respond([]).catch(() => {});
+        });
+    }
+
     if (!interaction.isChatInputCommand()) return;
 
     const command = client.commands.get(interaction.commandName);
