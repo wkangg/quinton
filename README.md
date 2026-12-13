@@ -11,6 +11,7 @@ A Discord bot built with [discord.js](https://discord.js.org) and run with [Bun]
 | `/invite` | Sends an invite link for the bot |
 | `/isittuesday` | Determines if today is Tuesday |
 | `/lyrics` | Gets lyrics for a song or Spotify track link (via Spicy Lyrics) |
+| `/minecraft` | Checks a Java or Bedrock server's status, ping, MOTD and players |
 | `/ping` | Checks the bot's latency |
 | `/purge` | Deletes the specified amount of messages |
 | `/translate` | Translates text to another language using Google Translate |
