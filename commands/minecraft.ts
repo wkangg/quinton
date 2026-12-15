@@ -12,6 +12,7 @@ type ServerStatus = {
     latency?: number | null
     version?: { name: string } | null
     motd?: { clean: string } | null
+    favicon?: string | null
     players?: {
         online: number
         max: number
@@ -214,7 +215,7 @@ export const execute: CommandModule['execute'] = async (client, interaction) => 
             embed.addFields({ name: 'Players', value: `${status.players.online} / ${status.players.max}`, inline: true });
 
             let names = playerNames(status.players.sample);
-            let listLabel = 'Player sample';
+            let listLabel = 'Players';
             if (edition === 'java' && names.length < status.players.online) {
                 const list = await queryPlayerList(address).catch(() => {});
                 if (list && list.names.length > 0 && (list.hasFullList || list.names.length > names.length)) {
@@ -233,5 +234,17 @@ export const execute: CommandModule['execute'] = async (client, interaction) => 
         }
     }
 
-    return interaction.editReply({ embeds: [embed], allowedMentions: { parse: [] } });
+    const reply = { embeds: [embed], allowedMentions: { parse: [] } } as const;
+    const favicon = verdict === 'online' && status.favicon;
+    const pngDataPrefix = 'data:image/png;base64,';
+    if (typeof favicon === 'string' && favicon.startsWith(pngDataPrefix)) {
+        const attachment = Buffer.from(favicon.slice(pngDataPrefix.length), 'base64');
+        if (attachment.length > 0) {
+            const name = 'server-icon.png';
+            embed.setThumbnail(`attachment://${name}`);
+            return interaction.editReply({ ...reply, files: [{ attachment, name }] });
+        }
+    }
+
+    return interaction.editReply(reply);
 };
